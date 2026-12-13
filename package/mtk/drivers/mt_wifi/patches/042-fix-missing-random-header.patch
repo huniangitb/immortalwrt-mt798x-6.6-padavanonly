@@ -1,0 +1,47 @@
+mtk: mt_wifi: include linux/random.h for get_random_bytes()
+
+The SAEnguine fixes replaced the driver PRNG with get_random_bytes(),
+but did not include <linux/random.h>. Kernel builds use
+-Werror=implicit-function-declaration, so mt_wifi fails to compile.
+
+--- a/mt_wifi/embedded/common/mlme.c
++++ b/mt_wifi/embedded/common/mlme.c
+@@ -25,6 +25,7 @@
+ */
+ 
+ #include "rt_config.h"
++#include <linux/random.h>
+ #include <linux/stdarg.h>
+ #ifdef DOT11R_FT_SUPPORT
+ #include "ft.h"
+--- a/mt_wifi/embedded/security/bn_lib.c
++++ b/mt_wifi/embedded/security/bn_lib.c
+@@ -109,6 +109,8 @@
+  */
+ 
+ 
++#include <linux/random.h>
++
+ #ifdef DOT11_SAE_OPENSSL_BN
+ 
+ #include "security/bn.h"
+--- a/mt_wifi/embedded/security/cmm_wpa.c
++++ b/mt_wifi/embedded/security/cmm_wpa.c
+@@ -26,6 +26,7 @@
+ 	Paul Lin	03-11-28		Modify for supplicant
+ */
+ #include "rt_config.h"
++#include <linux/random.h>
+ 
+ /* --------------------EddySEC Start---------------- */
+ 
+--- a/mt_wifi/embedded/security/crypt_biginteger.c
++++ b/mt_wifi/embedded/security/crypt_biginteger.c
+@@ -14,6 +14,7 @@
+  ***************************************************************************/
+ #include "security/crypt_biginteger.h"
+ #include "rt_config.h"
++#include <linux/random.h>
+ #include <linux/time.h>
+ 
+ 
